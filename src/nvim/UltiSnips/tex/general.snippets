@@ -36,17 +36,15 @@ ${VISUAL}$0
 \end{lstlisting}
 endsnippet
 
-# TODO: Consider making these tab triggered for consistency.
-
-snippet "#\s" "Section" rbA
+snippet # "Section" b
 \section{$1}$0
 endsnippet
 
-snippet "##\s" "Subsection" rbA
+snippet ## "Subsection" b
 \subsection{$1}$0
 endsnippet
 
-snippet "###\s" "Subsubsection" rbA
+snippet ### "Subsubsection" b
 \subsubsection{$1}$0
 endsnippet
 
@@ -70,8 +68,8 @@ endsnippet
 
 # --- References, Citations, Footnotes ---
 
-snippet "\s?(c?ref)" "" rw
-~\\`!p snip.rv = match.group(1)`{$1} $0`!p open_complete()`
+snippet "(\s?)(c?ref)" "" rw
+`!p snip.rv = "~" if len(match.group(1)) else ""`\\`!p snip.rv = match.group(2)`{$1} $0`!p open_complete()`
 endsnippet
 
 snippet ci "Cite" w
@@ -82,7 +80,7 @@ snippet cip "Cite Page" w
 \cite[p.~$1]{$2`!p open_complete()`}$0
 endsnippet
 
-snippet "\sfm" "Footnotemark" rw
+snippet "\s?fm" "Footnotemark" rw
 \footnotemark~$0
 endsnippet
 
@@ -95,29 +93,29 @@ endsnippet
 snippet def "Definition" b
 \begin{definition}[${1:Name}]
 \label{def:`!p snip.rv = t[1].lower().replace(" ", "-")`}
-$0
+${VISUAL}$2
 \end{definition}$0
 endsnippet
 
 snippet lem "Lemma" b
 \begin{lemma}
-$0
+${VISUAL}$1
 \end{lemma}$0
 endsnippet
 
 snippet pro "Proof" b
 \begin{proof}
-$0
+${VISUAL}$1
 \end{proof}$0
 endsnippet
 
 snippet rem "Remark" b
 \begin{remark}
-$0
+${VISUAL}$1
 \end{remark}$0
 endsnippet
 
-snippet lab "Label" "inner_env() in ['lemma', 'proof', 'remark']" be
+snippet lab "Label" "inner_env() in ['lemma', 'proof', 'remark', 'figure', 'table']" be
 \label{`!p snip.rv = inner_env()[:3]`:$1}
 $0
 endsnippet
