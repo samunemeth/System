@@ -56,10 +56,11 @@
 
     # GUIs to install and use.
     qtile = {
-      enable = true;
+      enable = false;
     };
     kmscon = {
-      enable = false;
+      enable = true;
+      specialisation = false;
     };
 
     # General package options.

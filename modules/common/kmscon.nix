@@ -18,9 +18,26 @@
         Enables Kmscon that replaces the kernel default virtual terminal.
       '';
     };
+    kmscon.specialisation = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+      example = true;
+      description = ''
+        Enables a specialisation that boots into Kmscon without Qtile running.
+      '';
+    };
   };
 
   config = lib.mkIf config.modules.kmscon.enable {
+
+    specialisation = lib.mkIf config.modules.kmscon.specialisation {
+      kmscon.configuration = {
+        system.nixos.tags = [ "kmscon" ];
+        modules.qtile.enable = lib.mkForce false;
+        services.xserver.enable = lib.mkForce false;
+        services.xserver.displayManager.lightdm.enable = lib.mkForce false;
+      };
+    };
 
     # Require fonts used.
     fonts.packages = [ pkgs.nerd-fonts.hack ];
@@ -28,22 +45,25 @@
     # A nicer terminal only interface if needed.
     services.kmscon = {
       enable = true;
-      fonts = [
-        {
-          name = "Hack Nerd Font Mono";
-          package = pkgs.nerd-fonts.hack;
-        }
-      ];
-      hwRender = true;
       useXkbConfig = true;
-      # Check if option even exists, as the modules is used standalone in the ISO.
-      autologinUser = lib.mkIf (
-        if config ? modules.boot.autoLogin then config.modules.boot.autoLogin else false
-      ) globals.user;
       extraConfig = ''
-
         login=/bin/bash -i
-        font-size=14
+
+        no-hwaccel
+        no-mouse
+
+        font-engine=freetype
+        font-name=Hack Nerd Font Mono
+        font-size=16
+
+        grab-scroll-up=<Logo>y+k
+        grab-scroll-down=<Logo>e+j
+        grab-page-up=<Logo>b+u
+        grab-page-down=<Logo>f+d
+        grab-zoom-in=<Logo>i
+        grab-zoom-out=<Logo>o
+        grab-rotate-cw=<Logo>r
+        grab-rotate-ccw=<Logo>t
 
         palette=custom
         palette-red=172, 66, 66

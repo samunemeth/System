@@ -71,6 +71,7 @@
     };
     kmscon = {
       enable = false;
+      specialisation = true;
     };
 
     # General package options.
