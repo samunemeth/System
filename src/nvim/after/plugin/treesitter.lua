@@ -1,6 +1,6 @@
 --- Configuration for Treesitter ---
 
-local treesitter = SafeRequire("nvim-treesitter.configs")
+local treesitter = SafeRequire("nvim-treesitter")
 
 if treesitter then
 	treesitter.setup({
@@ -14,11 +14,17 @@ if treesitter then
 		},
 	})
 
-  vim.api.nvim_create_autocmd("FileType", {
-      pattern = "python",
-      callback = function()
-          vim.treesitter.start()
-          vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-      end,
-  })
+	vim.api.nvim_create_autocmd("FileType", {
+		callback = function(args)
+			local ft = vim.bo[args.buf].filetype
+			if ft == "latex" or ft == "tex" then
+				return
+			end
+			if pcall(vim.treesitter.start, args.buf) then
+				if ft == "python" then
+					vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+				end
+			end
+		end,
+	})
 end

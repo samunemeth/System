@@ -12,7 +12,7 @@ let
   # Gather the enabled coding languages, and the grammars that are needed.
   languageTable = config.modules.code;
   languageList = lib.attrNames (lib.filterAttrs (n: v: v) languageTable);
-  grammars = p: builtins.map (x: p.${x}) (lib.remove "lua" languageList);
+  grammars = p: map (x: p.${x}) (lib.remove "lua" languageList);
 
   # Custom plugins that are not in the plugin library.
   vim-checkstyle-integration = pkgs.vimUtils.buildVimPlugin {
