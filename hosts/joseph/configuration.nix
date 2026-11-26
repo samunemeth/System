@@ -63,10 +63,11 @@
     copyparty.enable = true;
 
     # GUIs to install and use.
-    gui = {
-      gnome = false;
-      kmscon = false;
-      qtile = true;
+    qtile = {
+      enable = true;
+    };
+    kmscon = {
+      enable = true;
     };
 
     # General package options.

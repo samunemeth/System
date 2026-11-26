@@ -77,7 +77,7 @@ in
 {
 
   options.modules = {
-    gui.qtile = lib.mkOption {
+    qtile.enable = lib.mkOption {
       type = lib.types.bool;
       default = true;
       example = false;
@@ -87,7 +87,7 @@ in
     };
   };
 
-  config = lib.mkIf config.modules.gui.qtile {
+  config = lib.mkIf config.modules.qtile.enable {
 
     warnings = lib.optional (!config.modules.boot.autoLogin) ''
       Qtile no longer has an option for manual login.

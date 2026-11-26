@@ -10,7 +10,7 @@
 {
 
   options.modules = {
-    gui.kmscon = lib.mkOption {
+    kmscon.enable = lib.mkOption {
       type = lib.types.bool;
       default = false;
       example = true;
@@ -20,7 +20,7 @@
     };
   };
 
-  config = lib.mkIf config.modules.gui.kmscon {
+  config = lib.mkIf config.modules.kmscon.enable {
 
     # Require fonts used.
     fonts.packages = [ pkgs.nerd-fonts.hack ];
