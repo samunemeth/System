@@ -45,6 +45,7 @@
 
           # General
           numpy
+          sympy
 
           # Data Analytics
           pandas
