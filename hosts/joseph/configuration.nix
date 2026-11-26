@@ -56,8 +56,8 @@
     seafile = {
       enable = true;
       repos = {
-        "411830eb-158e-4aa5-9333-869e7dfa7d99" = "Documents";
-        "734b3f5b-7bd0-49c2-a1df-65f1cbb201a4" = "Notes";
+        "c408d948-519a-434e-b0eb-25ed48521d06" = "Documents";
+        "87301c95-5ca7-4789-a6ba-861870cbc5cc" = "Notes";
       };
     };
     copyparty.enable = true;
@@ -82,7 +82,7 @@
       eduvpn = false;
       epy = false;
       firefox = true;
-      ipycalc = false;
+      ipycalc = true;
       lf = true;
       mpv = true;
       neovim = true;
@@ -95,14 +95,14 @@
     # Programming languages to install.
     code = {
       bash = true;
-      haskell = false;
-      java = false;
+      haskell = true;
+      java = true;
       julia = false;
       latex = true;
       lua = true;
       nix = true;
       python = true;
-      rust = false;
+      rust = true;
       tlaplus = false;
     };
 
