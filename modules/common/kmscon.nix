@@ -39,6 +39,20 @@
       };
     };
 
+    # TODO: Move this to a better place.
+    # Rules for no sudo password while changing monitor brightness.
+    security.sudo.extraRules = lib.mkAfter [
+      {
+        commands = [
+          {
+            command = "/run/current-system/sw/bin/xbacklight";
+            options = [ "NOPASSWD" ];
+          }
+        ];
+        groups = [ "wheel" ];
+      }
+    ];
+
     # Require fonts used.
     fonts.packages = [ pkgs.nerd-fonts.hack ];
 
