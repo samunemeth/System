@@ -89,7 +89,7 @@
       mpv = true;
       neovim = true;
       thunderbird = true;
-      tmux = false;
+      tmux = true;
       vscode = false;
       zathura = true;
     };
