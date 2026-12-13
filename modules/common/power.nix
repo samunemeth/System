@@ -38,6 +38,7 @@
     # Set the CPU frequency governor.
     # NOTE: It seems that changing this while the machine is running is not
     # > possible using the `cpupoewer` utility.
+    # TODO: Make this a per-machine option.
     powerManagement.cpuFreqGovernor = "ondemand";
 
     # Enable automatic power tuning as per the setting.

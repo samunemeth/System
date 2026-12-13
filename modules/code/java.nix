@@ -28,12 +28,11 @@
         java-package = jdk25;
       in
       [
-        java-package
+        java-package # Java package.
         (maven.override { jdk_headless = java-package; })
         (checkstyle.override { jre = java-package; })
-        (netbeans.override { jdk21 = java-package; })
-        astyle
-        jdt-language-server
+        astyle # Formatter.
+        jdt-language-server # LSP server.
       ];
 
   };

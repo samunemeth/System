@@ -26,9 +26,9 @@
 
     environment.systemPackages = with pkgs; [
 
-      cargo # Package manager for Rust.
-      rustfmt # Formatter for Rust files.
-      rust-analyzer # LSP for Rust.
+      cargo # Package manager.
+      rustfmt # Formatter.
+      rust-analyzer # LSP server.
       rustc # Analytics for Rust.
 
     ];

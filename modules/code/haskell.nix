@@ -26,11 +26,13 @@
     environment.systemPackages = with pkgs; [
 
       # Haskell with libraries.
-      (haskellPackages.ghcWithPackages (p: with p; [
+      (haskellPackages.ghcWithPackages (
+        p: with p; [
 
-        hmatrix # Matrix math package for Haskell.
+          hmatrix # Matrix math package for Haskell.
 
-      ]))
+        ]
+      ))
 
       haskell-language-server # LSP server.
       ormolu # Formatter.
