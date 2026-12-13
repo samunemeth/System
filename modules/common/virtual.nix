@@ -9,13 +9,16 @@
 }:
 {
 
+  # TODO: Make an option to enable this.
+
   # Load kernel virtualisation modules.
   boot.kernelModules = [ "kvm" ];
   users.groups.kvm.members = [ globals.user ];
 
   programs.bash.interactiveShellInit = # bash
     ''
-      # Create a NixOS VM from this flake.
+      # Create a NixOS VM from this flake. A parameter may be passed to
+      # specify the hostname of the configuration to use.
       makevm () {
         local host="''${1:-$HOSTNAME}"
         mkdir -p /tmp/nixosvmrun || return
@@ -67,6 +70,9 @@
     };
     users.groups.nixosvmtest = { };
 
+    # Disable hibernation.
+    modules.system.hibernation = lib.mkForce false;
+
     # Remove Firefox to improve performance.
     modules.apps.firefox = lib.mkForce false;
 
@@ -83,8 +89,6 @@
     # --- Testing Configuration ---
     # This is where you can put configuration settings that you want to test
     # in the VM without messing with your whole machine.
-
-    # environment.systemPackages = [ pkgs.nix-tree ];
 
   };
 
