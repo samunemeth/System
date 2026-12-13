@@ -10,24 +10,20 @@
 }:
 let
 
-  # WARN: Temporary for newer Zathura version.
-  # > This will hopefully be obsolete after updating to version 26.11.
-  pkgsUnstable = lib.extractPackages globals.system inputs.nixpkgsUnstable;
-
   # Patch Zathura, so that the statusbar is over the document.
-  zathura-core = pkgsUnstable.zathuraPkgs.zathura_core.overrideAttrs (oldAttrs: {
+  zathura-core = pkgs.zathuraPkgs.zathura_core.overrideAttrs (oldAttrs: {
     patches = (oldAttrs.patches or [ ]) ++ [
       ../../src/zathura/statusbar-overhang.patch
     ];
   });
 
   # Plugins to add to Zathura.
-  zathura-plugins = with pkgsUnstable.zathuraPkgs; [
+  zathura-plugins = with pkgs.zathuraPkgs; [
     zathura_pdf_mupdf
   ];
 
   # Create the package with the packages and the patched core.
-  zathura-package = pkgsUnstable.zathura.override {
+  zathura-package = pkgs.zathura.override {
     plugins = zathura-plugins;
     zathura_core = zathura-core;
   };

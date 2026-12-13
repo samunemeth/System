@@ -22,6 +22,8 @@ let
     passthru.tlType = "run";
   };
 
+  # TODO: This has to be migrated.
+  # > https://nixos.org/manual/nixpkgs/stable/#sec-language-texlive-user-guide
   custom-texlive = pkgs.texlive.combine {
     inherit (pkgs.texlive)
 

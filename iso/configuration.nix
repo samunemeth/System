@@ -140,7 +140,7 @@ in
 
     # For some system info.
     lm_sensors
-    fastfetch.minimal
+    fastfetch-unwrapped
     btop
     nix-tree
 

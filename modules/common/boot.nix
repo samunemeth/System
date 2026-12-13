@@ -96,9 +96,6 @@
         timeout = lib.mkDefault 3;
       };
 
-      # Set boot options to enable resuming from hibernation.
-      initrd.systemd.enable = true;
-
       # Silent boot implementation. This will interfere with tty if there is
       # no window manager, so it is turned off in that case.
       kernelParams =

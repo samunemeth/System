@@ -4,11 +4,7 @@
   inputs = {
 
     # Root NixOS packages and distribution.
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
-
-    # WARN: Temporary for newer Zathura version.
-    # > This will hopefully be obsolete after updating to version 26.11.
-    nixpkgsUnstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
 
     # Sops for secrets.
     sops-nix = {
@@ -18,7 +14,7 @@
 
     # Lanzaboote for secure boot.
     lanzaboote = {
-      url = "github:nix-community/lanzaboote/v1.0.0";
+      url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -178,7 +174,7 @@
 
               # For some system info.
               lm_sensors
-              fastfetchMinimal
+              fastfetch-unwrapped
               btop
               nix-tree
 

@@ -28,7 +28,6 @@
 
   boot.initrd.luks.devices.enc = {
     device = "/dev/disk/by-uuid/735fcdf0-7bc9-40f5-9890-9561fc424dd0";
-    preLVM = true;
   };
 
   fileSystems."/" = {
