@@ -24,13 +24,14 @@ and LaTeX compilation.
   - [ ] Sometimes there is a significant slowdown after the machine is powered
         on for a long time and/or had been suspended for a long/multiple times.
   - [ ] In some cases missing optional applications are not handled with care.
-        This is manly an issue on minimal configurations.
+        This is mainly an issue on minimal configurations.
   - [ ] The CPU governor can not be changed without a reboot.
   - [ ] Battery information is not shown on Sulfur.
 
 **Features**
 
   - [ ] Manage GPG keys for encrypted email via sops.
+  - [ ] Development versions for some packages for faster iteration.
   - [ ] Make clipboard manager parametric. *(For Wayland in the future.)*
   - [ ] Impermanence, for some parts at least.
   - [ ] Clean up python parts.
