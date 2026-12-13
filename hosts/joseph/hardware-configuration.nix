@@ -22,9 +22,7 @@
   boot.supportedFilesystems = [ "btrfs" ];
 
   # Main partition.
-  boot.initrd.luks.devices."enc" = {
-    device = "/dev/disk/by-label/lb_luks_nixos";
-  };
+  boot.initrd.luks.devices."enc".device = "/dev/disk/by-label/lb_luks_nixos";
   fileSystems = {
     "/" = {
       device = "/dev/disk/by-label/lb_nixos";
