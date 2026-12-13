@@ -135,12 +135,12 @@ endsnippet
 # Generate single letters in the specified math fonts.
 # For mathbb and mathcal make the letter upper case.
 context "math()"
-snippet "m?a?t?h?(bb|bf|cal|frak|sf)\s?(\w)" "Math Fonts" rwA
+snippet "m?a?t?h?(bb|bf|cal|frak|sf)\s?(\w)" "Math Fonts" rw
 \math`!p snip.rv = match.group(1)`{`!p
 snip.rv = match.group(2)
 if match.group(1) in ["bb", "cal"]:
 	snip.rv = snip.rv.upper()
-`}$0
+`} $0
 endsnippet
 
 # --- Sum, Product ---
@@ -309,3 +309,7 @@ snippet ell "Ell symbol" w
 \ell $0
 endsnippet
 
+context "math()"
+snippet mod "Mod function" w
+\mod $0
+endsnippet
