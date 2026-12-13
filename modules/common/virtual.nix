@@ -73,14 +73,13 @@
     # Disable hibernation.
     modules.system.hibernation = lib.mkForce false;
 
-    # Remove Firefox to improve performance.
+    # Remove heavy apps.
     modules.apps.firefox = lib.mkForce false;
-
-    # Picom can mess thing up inside, just disable it.
-    services.picom.enable = lib.mkForce false;
+    modules.apps.thunderbird = lib.mkForce false;
 
     # Indicate to some software that we are inside a VM.
     environment.sessionVariables.IS_VM = "1";
+    environment.sessionVariables.WLR_NO_HARDWARE_CURSORS = "1";
 
     # This just saves space and requirements.
     boot.loader.systemd-boot.enable = lib.mkForce false;
