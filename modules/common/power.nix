@@ -35,9 +35,10 @@
     # Enable power management for sleep and hibernation.
     powerManagement.enable = true;
 
-    # Enable power saving mode for the CPU.
-    # NOTE: This already seems to be the default value.
-    powerManagement.cpuFreqGovernor = "powersave";
+    # Set the CPU frequency governor.
+    # NOTE: It seems that changing this while the machine is running is not
+    # > possible using the `cpupoewer` utility.
+    powerManagement.cpuFreqGovernor = "ondemand";
 
     # Enable automatic power tuning as per the setting.
     # Add package to path if already installed.
