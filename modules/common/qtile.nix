@@ -24,24 +24,17 @@ let
     '';
   };
 
-  qtile-session-x11 = pkgs.writeTextFile {
-    name = "qtile-custom-session";
-    destination = "/share/xsessions/qtile.desktop";
-    passthru.providedSessions = [ "qtile" ];
-    text = ''
-      [Desktop Entry]
-      Name=Qtile
-      Comment=Custom Qtile Session
-      Exec=${qtile-package}/bin/qtile start -l ${qtile-log-level} -c /etc/xdg/qtile/config.nix
-      Type=Application
-      Keywords=wm;tiling
-    '';
-  };
-
-  # A small script for launching qtile with the appropriate configuration.
-  # This is useful if Qtile stops or does not start for some reason.
   qtile-start-script = pkgs.writers.writeBashBin "qtile-start" ''
-    ${qtile-package}/bin/qtile start -l ${qtile-log-level} -c /etc/xdg/qtile/config.nix
+    export XDG_SESSION_TYPE=wayland
+    export XDG_CURRENT_DESKTOP=qtile
+    export XDG_SESSION_DESKTOP=qtile
+    exec ${qtile-package}/bin/qtile start -b wayland -l ${qtile-log-level} -c /etc/xdg/qtile/config.nix
+  '';
+
+  qtile-fallback-script = pkgs.writers.writeBashBin "qtile-fallback" ''
+    echo "Qtile exited. Dropping into shell."
+    echo "Run 'qtile-start' to launch Qtile again."
+    exec "''${SHELL:-${pkgs.bashInteractive}/bin/bash}" -l
   '';
 
   screenshot-script = pkgs.writers.writeBashBin "screenshot" ''
@@ -142,26 +135,40 @@ in
         totp-key = userOwned;
       };
 
-    # Enable Qtile. Use the custom session instead of the usual option.
-    services.xserver.enable = true;
-    services.displayManager.sessionPackages = [ qtile-session-x11 ];
-
     # Add configuration files to correct directory.
     environment.etc."xdg/qtile".source = "${qtile-home}/qtile";
 
-    # Set up auto login via lightdm.
-    # NOTE: While lightdm might seems overkill here, it actually handles a lot
-    # > important stuff. Getting rid of it would require coding a lot of
-    # > scripts, and making sure everything can start up properly all the time.
-    # > lightdm is indeed light, so keeping it does not require too much space.
-    services.displayManager.autoLogin = {
+    # A minimal greeter that can launch Qtile.
+    services.greetd = {
       enable = true;
-      user = globals.user;
+      settings = {
+        initial_session = {
+          command = "${qtile-start-script}/bin/qtile-start";
+          user = globals.user;
+        };
+        # If Qtile exits or crashes, place the user into a shell.
+        default_session = {
+          command = "${qtile-fallback-script}/bin/qtile-fallback";
+          user = globals.user;
+        };
+      };
     };
-    services.xserver.displayManager.lightdm = {
+
+    # Enable X11 compatibility.
+    # TODO: How much of this do we actually need?
+    programs.xwayland.enable = true;
+    security.polkit.enable = true;
+    xdg.portal = {
       enable = true;
-      greeter.enable = false;
-      autoLogin.timeout = 0;
+      wlr.enable = true;
+      extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+      config = {
+        common = {
+          default = [ "gtk" ];
+          "org.freedesktop.impl.portal.Screencast" = [ "wlr" ];
+          "org.freedesktop.impl.portal.Screenshot" = [ "wlr" ];
+        };
+      };
     };
 
     # Set up locking.
