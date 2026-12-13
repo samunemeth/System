@@ -148,10 +148,22 @@ vim.lsp.config["harper"] = {
 				WrongQuotes = false,
 				SpellCheck = false,
 				ExpandMemoryShorthands = false,
-        OrthographicConsistency = false,
+				OrthographicConsistency = false,
 			},
 			dialect = "British",
 		},
 	},
 }
 vim.lsp.enable("harper")
+
+-- C
+vim.lsp.config("clangd", {
+	cmd = {
+		"clangd",
+		"--background-index",
+		"--clang-tidy",
+	},
+	filetypes = { "c", "cpp", "objc", "objcpp" },
+	root_markers = { "compile_commands.json", ".clangd", ".git" },
+})
+vim.lsp.enable("clangd")

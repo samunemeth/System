@@ -13,6 +13,7 @@ if conform then
 			python = { "autopep8" },
 			rust = { "rustfmt" },
 			java = { "astyle" },
+			c = { "clang-format" },
 		},
 	})
 

@@ -72,6 +72,7 @@ with *Neovim*.
 | Nix      | S         | ✓         | ✓          |
 | Python   | ✓         | ✓         | ✓          |
 | Rust     | ✓         | ✓         | ✓          |
+| C        | ✓         | ✓         | ✓          |
 
 A letter 'S' means that the feature is part of the root system.
 A tick means the feature is available but needs to be enabled with the

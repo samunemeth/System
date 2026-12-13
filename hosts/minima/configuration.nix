@@ -88,6 +88,7 @@
     # Programming languages to install.
     code = {
       bash = false;
+      c = false;
       haskell = false;
       java = false;
       julia = false;
