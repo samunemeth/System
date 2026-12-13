@@ -11,7 +11,8 @@ let
 
   # Create a derivation from the outlines that is included in the packages.
   latex-outlines = pkgs.stdenvNoCC.mkDerivation {
-    name = "latex-outlines";
+    pname = "latex-outlines";
+    version = "1.0";
     src = ../../src/latex;
     outputs = [ "tex" "out" ];
     installPhase = ''
@@ -19,19 +20,14 @@ let
       mkdir -p $tex/tex/latex
       cp -r * $tex/tex/latex/
     '';
-    passthru.tlType = "run";
   };
 
-  # TODO: This has to be migrated.
-  # > https://nixos.org/manual/nixpkgs/stable/#sec-language-texlive-user-guide
-  custom-texlive = pkgs.texlive.combine {
-    inherit (pkgs.texlive)
-
-      # Root packages.
-      scheme-basic
-      latexmk
+  # Create a custom package bundle based on the basic scheme.
+  custom-texlive = pkgs.texliveBasic.withPackages (
+    ps: with ps; [
 
       # Technical packages.
+      latexmk
       synctex
 
       # Math related packages.
@@ -40,8 +36,23 @@ let
       pgfplots
       flagderiv
 
-      # Other packages.
+      # Packages for markdown.
+      booktabs
+      mdwtools
+
+      # Languages and symbols.
+      babel
+      babel-hungarian
+      wasysym
+      wasy-type1
+
+      # Bibliography management, references, and quoting.
+      biblatex
+      biber
+      cleveref
       dirtytalk
+
+      # Other packages.
       adjustbox
       pgf
       ragged2e
@@ -49,31 +60,13 @@ let
       xurl
       graphics
       listings
-      wasysym
-      wasy-type1
       lipsum
 
-      # Packages for markdown.
-      booktabs
-      mdwtools
+      # Include custom LaTeX outlines.
+      latex-outlines
 
-      # Language packages.
-      babel
-      babel-hungarian
-
-      # Bibliography management.
-      biblatex
-      biber
-
-      # References
-      cleveref
-
-      ;
-
-    # Include custom LaTeX outlines.
-    custom = { pkgs = [ latex-outlines ]; };
-
-  };
+    ]
+  );
 
 in
 {
